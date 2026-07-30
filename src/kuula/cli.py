@@ -198,10 +198,13 @@ def memos(
                 "tap the recording once to download it, then retry."
             )
             continue
+        date_prefix = memo.date.strftime("%Y-%m-%d") if memo.date else ""
+        title = memo.title
+        if date_prefix and not title.startswith(date_prefix):
+            title = f"{date_prefix} {title}"
         _run_transcription(
             memo.path, MEMO_OUTPUT_DIR, lang, engine, model, diarizer, speakers,
-            fmt, output, frontmatter, stdout,
-            title=f"{memo.date.strftime('%Y-%m-%d')} {memo.title}" if memo.date else memo.title,
+            fmt, output, frontmatter, stdout, title=title,
         )
 
 
