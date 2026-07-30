@@ -1,0 +1,54 @@
+[project]
+name = "kuula"
+version = "0.1.0"
+description = "Local, diarized speech-to-text for Apple Silicon Macs, with first-class Estonian and English support"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "lightheaded" }]
+requires-python = ">=3.11,<3.14"
+keywords = [
+  "speech-to-text",
+  "transcription",
+  "diarization",
+  "whisper",
+  "parakeet",
+  "estonian",
+  "mlx",
+  "macos",
+  "voice-memos",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+  "mlx-whisper>=0.4.3",
+  "parakeet-mlx>=0.5.2",
+  "senko>=0.1.0",
+  "rich>=13.0",
+  "typer>=0.15",
+]
+
+[project.urls]
+Homepage = "https://github.com/lightheaded/kuula"
+Issues = "https://github.com/lightheaded/kuula/issues"
+
+[project.optional-dependencies]
+pyannote = ["pyannote.audio>=4.0"]
+convert = ["torch>=2.4", "transformers>=4.40"]
+
+[project.scripts]
+kuula = "kuula.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kuula"]

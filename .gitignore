@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.python-version.local
+
+# Models and caches are downloaded at runtime, never committed
+models/
+*.safetensors
+*.mlmodelc/
+*.npz
+
+# Secrets and local config
+.env
+.env.*
+
+# Transcripts and audio (test fixtures excluded explicitly if ever added)
+*.m4a
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.mp4
+*.mov
+
+# macOS
+.DS_Store
