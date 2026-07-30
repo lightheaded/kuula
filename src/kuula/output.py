@@ -49,7 +49,7 @@ def _render_md(transcript: Transcript, frontmatter: bool) -> str:
     lines: list[str] = []
     if frontmatter:
         lines.append("---")
-        lines.append(f"source: {transcript.source}")
+        lines.append(f"source: {json.dumps(transcript.source, ensure_ascii=False)}")
         if transcript.duration is not None:
             lines.append(f"duration: {_clock(transcript.duration)}")
         if transcript.language:

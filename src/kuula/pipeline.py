@@ -55,6 +55,6 @@ def transcribe_file(
         engine=eng.name,
         model=eng.model,
         diarizer=dia.name if dia else None,
-        source=path.name,
+        source=str(path),
         duration=duration,
     )
