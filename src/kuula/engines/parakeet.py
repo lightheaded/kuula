@@ -28,7 +28,9 @@ class ParakeetEngine:
         model = self._load()
         if self._progress:
             self._progress("Transcribing (parakeet)...")
-        result = model.transcribe(wav)
+        # Encoding a long file in one pass exhausts Metal buffer limits;
+        # 2-minute chunks with the default 15 s overlap stay well within them.
+        result = model.transcribe(wav, chunk_duration=120.0)
         segments = [
             Segment(start=s.start, end=s.end, text=s.text)
             for s in result.sentences
