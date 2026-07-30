@@ -61,7 +61,7 @@ def ensure_converted(hf_repo: str, progress=None) -> Path:
     """Download an HF-format Whisper checkpoint and convert it to MLX format,
     cached under ~/.cache/kuula/models. Returns the MLX model directory."""
     target = converted_path(hf_repo)
-    if (target / "model.safetensors").exists() and (target / "config.json").exists():
+    if (target / "weights.safetensors").exists() and (target / "config.json").exists():
         return target
 
     import mlx.core as mx
@@ -107,7 +107,8 @@ def ensure_converted(hf_repo: str, progress=None) -> Path:
 
     out_weights = dict(tree_flatten(model.parameters()))
     target.mkdir(parents=True, exist_ok=True)
-    mx.save_safetensors(str(target / "model.safetensors"), out_weights)
+    # mlx_whisper.load_models looks for weights.safetensors, not model.safetensors
+    mx.save_safetensors(str(target / "weights.safetensors"), out_weights)
     out_config = asdict(model.dims)
     out_config["model_type"] = "whisper"
     with open(target / "config.json", "w") as fp:

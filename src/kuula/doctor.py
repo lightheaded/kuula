@@ -81,7 +81,7 @@ def run_checks() -> list[Check]:
         )
     )
 
-    et_converted = (converted_path(WHISPER_ET_SOURCE) / "model.safetensors").exists()
+    et_converted = (converted_path(WHISPER_ET_SOURCE) / "weights.safetensors").exists()
     checks.append(
         Check(
             "Estonian model converted",

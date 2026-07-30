@@ -24,12 +24,18 @@ def transcribe_file(
     if not path.exists():
         raise FileNotFoundError(path)
 
-    eng = pick_engine(lang, engine, model, progress)
     dia = get_diarizer(diarizer, progress)
 
     duration = probe_duration(path)
     wav = to_wav(path)
     try:
+        if lang == "auto" and engine == "auto" and model is None:
+            from .detect import detect_language
+
+            detected = detect_language(wav, duration, progress)
+            if detected:
+                lang = detected
+        eng = pick_engine(lang, engine, model, progress)
         segments, detected_lang = eng.transcribe(wav, lang)
         if dia is not None:
             speaker_turns = dia.diarize(wav, num_speakers)
