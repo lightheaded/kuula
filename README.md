@@ -12,8 +12,15 @@ Speaker 2 (00:10): Thanks for having me. I reviewed the numbers last night...
 ## Quickstart
 
 ```sh
-brew install uv ffmpeg
-uv tool install --python 3.13 kuula
+brew install lightheaded/tap/kuula
+kuula setup
+```
+
+Or with [uv](https://docs.astral.sh/uv/) (PyPI release pending; install from GitHub):
+
+```sh
+brew install ffmpeg
+uv tool install --python 3.13 git+https://github.com/lightheaded/kuula
 kuula setup
 ```
 
