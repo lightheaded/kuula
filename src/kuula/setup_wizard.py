@@ -11,7 +11,12 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 
-from .config import PARAKEET_MODEL, VOICE_MEMOS_DIR, WHISPER_ET_SOURCE
+from .config import (
+    PARAKEET_MODEL,
+    VOICE_MEMOS_DIR,
+    WHISPER_ET_SOURCE,
+    WHISPER_MULTILINGUAL_MODEL,
+)
 from .convert import converted_path, ensure_converted
 
 console = Console()
@@ -69,12 +74,12 @@ def _check_ffmpeg() -> None:
 def _download_models() -> None:
     _step("2/6 Speech models (downloaded once, cached locally)")
 
-    _say(f"Main model: [bold]{PARAKEET_MODEL}[/bold] (~1.2 GB, 25 languages)")
+    _say(f"Main model: [bold]{WHISPER_MULTILINGUAL_MODEL}[/bold] (~1.6 GB)")
     if typer.confirm("Download it now?", default=True):
-        from parakeet_mlx import from_pretrained
+        from huggingface_hub import snapshot_download
 
-        from_pretrained(PARAKEET_MODEL)
-        _say("[green]Parakeet model ready.[/green]")
+        snapshot_download(WHISPER_MULTILINGUAL_MODEL)
+        _say("[green]Whisper model ready.[/green]")
 
     _say(
         f"\nEstonian model: [bold]{WHISPER_ET_SOURCE}[/bold] (~1.7 GB). "
@@ -83,6 +88,16 @@ def _download_models() -> None:
     if typer.confirm("Download and convert it now?", default=True):
         ensure_converted(WHISPER_ET_SOURCE, progress=lambda m: _say(f"[dim]{m}[/dim]"))
         _say(f"[green]Estonian model ready[/green] at {converted_path(WHISPER_ET_SOURCE)}")
+
+    _say(
+        f"\nOptional fast engine: [bold]{PARAKEET_MODEL}[/bold] (~1.2 GB). "
+        "Fully verbatim output, used only with --engine parakeet."
+    )
+    if typer.confirm("Download it too?", default=False):
+        from parakeet_mlx import from_pretrained
+
+        from_pretrained(PARAKEET_MODEL)
+        _say("[green]Parakeet model ready.[/green]")
 
     _say("\nSpeaker-diarization models (senko, a few hundred MB).")
     if typer.confirm("Warm them up now?", default=True):

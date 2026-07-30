@@ -8,7 +8,12 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import PARAKEET_MODEL, VOICE_MEMOS_DIR, WHISPER_ET_SOURCE
+from .config import (
+    PARAKEET_MODEL,
+    VOICE_MEMOS_DIR,
+    WHISPER_ET_SOURCE,
+    WHISPER_MULTILINGUAL_MODEL,
+)
 from .convert import converted_path
 
 
@@ -70,13 +75,24 @@ def run_checks() -> list[Check]:
             )
         )
 
+    whisper_cached = _hf_model_cached(WHISPER_MULTILINGUAL_MODEL)
+    checks.append(
+        Check(
+            "whisper model downloaded",
+            whisper_cached,
+            WHISPER_MULTILINGUAL_MODEL,
+            None if whisper_cached else "Downloads automatically on first run, or run: kuula setup",
+            required=False,
+        )
+    )
+
     parakeet_cached = _hf_model_cached(PARAKEET_MODEL)
     checks.append(
         Check(
-            "parakeet model downloaded",
+            "parakeet model (optional fast engine)",
             parakeet_cached,
             PARAKEET_MODEL,
-            None if parakeet_cached else "Downloads automatically on first run, or run: kuula setup",
+            None if parakeet_cached else "Only needed for --engine parakeet; kuula setup offers it.",
             required=False,
         )
     )

@@ -28,7 +28,7 @@ Voice Memos transcripts land in `~/Downloads`; file transcripts land next to the
 |---|---|---|
 | `--lang, -l` | `auto` (default), `et`, `en`, ISO 639-1 | `auto` probes the audio and routes Estonian to the TalTech verbatim model. Force `-l et` for mixed Estonian/English meetings if detection guessed wrong. |
 | `--diarizer, -d` | `senko` (default), `pyannote`, `none` | `pyannote` is higher accuracy but needs the `[pyannote]` extra + `HF_TOKEN`. `none` skips speaker labels (faster). |
-| `--engine` | `auto`, `parakeet`, `whisper` | Rarely needed; `auto` picks per language. |
+| `--engine` | `auto`, `parakeet`, `whisper` | Default is whisper (lightly normalised, reads well). `parakeet` is faster and fully verbatim (fillers kept), English + 24 European languages. |
 | `--speakers, -s` | integer | Hint for pyannote when the speaker count is known. |
 | `--format, -f` | `md` (default), `txt`, `srt`, `vtt`, `json` | `json` is best for programmatic post-processing. |
 | `--no-frontmatter` | | Drop the YAML provenance header from md output. |

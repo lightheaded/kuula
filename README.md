@@ -39,7 +39,7 @@ kuula meeting.m4a           # transcribe any audio/video file
 - **Estonian is a first-class citizen.** Generic multilingual models garble Estonian and mixed Estonian/English speech. kuula auto-detects the language and routes Estonian audio to [TalTech's verbatim Estonian Whisper model](https://huggingface.co/TalTechNLP/whisper-large-v3-turbo-et-verbatim-2604), which handles code-switched English embedded in Estonian speech remarkably well.
 - **Speakers are labelled.** Diarization is on by default via [senko](https://github.com/narcotic-sh/senko) - no Hugging Face account, no gated models, works offline.
 - **Voice Memos without friction.** `kuula memos` reads your Voice Memos library directly (titles, dates, durations), so "transcribe yesterday's 1-1" is one command. No exporting, no dragging files.
-- **Fast.** Roughly 8-10x real time for diarized Estonian on an M-series Pro; English on parakeet is faster still. A 30-minute meeting transcribes in about 3 minutes.
+- **Fast.** Roughly 8-10x real time for diarized transcription on an M-series Pro - a 30-minute meeting takes about 3 minutes. The opt-in parakeet engine is faster still.
 
 ## Usage
 
@@ -79,8 +79,10 @@ ln -sfn "$(pwd)/skills/kuula" ~/.claude/skills/kuula
 | Audio | Engine | Model |
 |---|---|---|
 | Estonian (incl. mixed ET/EN) | mlx-whisper | [TalTechNLP/whisper-large-v3-turbo-et-verbatim-2604](https://huggingface.co/TalTechNLP/whisper-large-v3-turbo-et-verbatim-2604) (MIT) |
-| English + 24 other European languages | [parakeet-mlx](https://github.com/senstella/parakeet-mlx) | [nvidia/parakeet-tdt-0.6b-v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) (CC-BY-4.0) |
-| Anything else | mlx-whisper | [mlx-community/whisper-large-v3-turbo](https://huggingface.co/mlx-community/whisper-large-v3-turbo) |
+| Everything else | mlx-whisper | [mlx-community/whisper-large-v3-turbo](https://huggingface.co/mlx-community/whisper-large-v3-turbo) (MIT) |
+| `--engine parakeet` (opt-in) | [parakeet-mlx](https://github.com/senstella/parakeet-mlx) | [nvidia/parakeet-tdt-0.6b-v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) (CC-BY-4.0) |
+
+Whisper output is lightly normalised (fillers dropped, tidy punctuation), which reads better for meeting notes. Parakeet is faster and fully verbatim - "uh"s and all - covering English and 24 other European languages; reach for it with `--engine parakeet` when speed or strict verbatimness matters.
 
 With `--lang auto` (the default) kuula samples a few windows of the audio with a small Whisper model and votes on the language; Estonian wins ties because mixed Estonian/English meetings transcribe far better on the Estonian model than the other way round. Models are downloaded on first use (or ahead of time by `kuula setup`) and cached; the Estonian checkpoint is converted to MLX format once, locally.
 
