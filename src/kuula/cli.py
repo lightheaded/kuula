@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -26,8 +27,27 @@ def _progress(msg: str) -> None:
     console.print(f"[dim]{msg}[/dim]")
 
 
+_ILLEGAL = re.compile(r'\s*[/\\:*?"<>|\x00-\x1f]+\s*')
+_RESERVED = re.compile(r"^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)", re.IGNORECASE)
+_STEM_LIMIT = 120
+
+
 def _safe_filename(name: str) -> str:
-    return re.sub(r'[/\\:*?"<>|]', "-", name).strip() or "transcript"
+    """Build a stem that is safe on macOS, Windows, Android and Linux.
+
+    Beyond stripping the characters Windows rejects, this normalises to NFC.
+    macOS happily writes decomposed (NFD) names, which file syncs treat as
+    different bytes from the NFC form every other OS produces - the usual
+    cause of a note that syncs everywhere except one device.
+    """
+    name = unicodedata.normalize("NFC", name)
+    name = _ILLEGAL.sub(" - ", name)
+    # Trailing dots and spaces are silently dropped by Windows; reserved
+    # device names cannot be used at all, with or without an extension.
+    name = name[:_STEM_LIMIT].strip(" .-")
+    if _RESERVED.match(name):
+        name = f"{name}_"
+    return name or "transcript"
 
 
 def _write(transcript, out: Path, fmt: str, frontmatter: bool) -> Path:
@@ -95,7 +115,7 @@ def _run_transcription(
         print(render(transcript, fmt, frontmatter))
         return
 
-    stem = _safe_filename(title) if title else path.stem
+    stem = _safe_filename(title or path.stem)
     if output is not None and (output.is_dir() or output.suffix == ""):
         out = output / f"{stem}.{fmt}"
     elif output is not None:
