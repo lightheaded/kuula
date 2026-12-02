@@ -101,9 +101,9 @@ def _download_models() -> None:
 
     _say("\nSpeaker-diarization models (senko, a few hundred MB).")
     if typer.confirm("Warm them up now?", default=True):
-        from senko import Diarizer
+        from .diarize.senko_diarizer import import_senko
 
-        Diarizer(quiet=True, warmup=False)
+        import_senko().Diarizer(quiet=True, warmup=False)
         _say("[green]Diarization models ready.[/green]")
 
 
