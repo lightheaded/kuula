@@ -1,6 +1,6 @@
 [project]
 name = "kuula"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local, diarized speech-to-text for Apple Silicon Macs, with first-class Estonian and English support"
 readme = "README.md"
 license = "MIT"
