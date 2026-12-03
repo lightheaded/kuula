@@ -12,9 +12,13 @@ Speaker 2 (00:10): Thanks for having me. I reviewed the numbers last night...
 ## Quickstart
 
 ```sh
+brew tap lightheaded/tap
+brew trust lightheaded/tap      # Homebrew loads formulae only from trusted taps
 brew install lightheaded/tap/kuula
 kuula setup
 ```
+
+`brew upgrade kuula` gets the latest release. For the newest unreleased code on `main`, use `brew install --HEAD lightheaded/tap/kuula`.
 
 Or with [uv](https://docs.astral.sh/uv/) (PyPI release pending; install from GitHub):
 
@@ -116,6 +120,14 @@ input -> ffmpeg (16 kHz mono wav) -> language probe (whisper-base)
 ```
 
 The Voice Memos integration reads a temporary copy of the library's SQLite database (never the live one, never writing into Apple's folder). If Apple changes the schema, kuula falls back to plain file listing.
+
+## Releasing
+
+```sh
+scripts/release.sh X.Y.Z
+```
+
+The script bumps the version, pushes a signed commit and a signed tag, creates the GitHub release and updates the formula in [lightheaded/homebrew-tap](https://github.com/lightheaded/homebrew-tap). It expects a clone of the tap next to this repository, or at `KUULA_TAP_DIR`. Never move a tag after you push it: the tarball checksum in the formula changes and `brew install` fails.
 
 ## Licence and attribution
 
